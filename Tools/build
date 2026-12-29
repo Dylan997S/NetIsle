@@ -1,0 +1,18 @@
+#!/bin/zsh
+set -euo pipefail
+# Respect xcode-select and DEVELOPER_DIR. This helper only targets simulators.
+cd "$(dirname "$0")/.."
+if [[ ! -d Isle.xcodeproj ]]; then
+    xcodegen generate
+fi
+if [[ "${1:-}" == "device" ]]; then
+    echo "Choose a unique bundle ID and your signing team in Xcode." >&2
+    exit 2
+fi
+sim=${ISLE_SIM:-$(xcrun simctl list devices available -j | python3 -c '
+import json,sys
+items = [d for runtime,group in json.load(sys.stdin)["devices"].items() if ".iOS-" in runtime for d in group if "iPhone" in d["name"]]
+if not items: sys.exit("No iPhone simulator found")
+print(next((d for d in items if d["state"]=="Booted"),items[-1])["udid"])')}
+if [[ $# == 0 ]]; then set -- build; fi
+xcodebuild -project Isle.xcodeproj -scheme Isle -configuration Debug -destination "id=$sim" -derivedDataPath Build/Sim -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO "$@"

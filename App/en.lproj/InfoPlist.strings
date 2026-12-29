@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Isle";
+"CFBundleName" = "Isle";
+"NSLocalNetworkUsageDescription" = "Isle uses your local network to show Bonjour services you choose and check connections to your saved devices.";
+"NSFaceIDUsageDescription" = "Use Face ID to protect your device list and connection history.";

@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "网屿";
+"CFBundleName" = "网屿";
+"NSLocalNetworkUsageDescription" = "网屿需要访问局域网，才能显示你选择的 Bonjour 服务和检查已保存设备的连接状态。";
+"NSFaceIDUsageDescription" = "使用面容 ID 保护你的设备清单和连接记录。";
