@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRECTORIES = {'App', 'Tests', 'UITests', 'Isle.xcodeproj', 'Web', 'Tools', 'docs'}
+DIRECTORIES = {'App', 'Tests', 'UITests', 'NetIsle.xcodeproj', 'Web', 'Tools', 'docs'}
 TOP = {'.gitignore', '.swift-format', 'project.yml', 'README.md', 'SECURITY.md',
        'CONTRIBUTING.md', 'LICENSE'}
 TYPES = {'.swift', '.strings', '.html', '.svg', '.js', '.cjs', '.css', '.py', '.command',

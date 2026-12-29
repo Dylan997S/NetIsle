@@ -2,7 +2,7 @@
 set -euo pipefail
 # Respect xcode-select and DEVELOPER_DIR. This helper only targets simulators.
 cd "$(dirname "$0")/.."
-if [[ ! -d Isle.xcodeproj ]]; then
+if [[ ! -d NetIsle.xcodeproj ]]; then
     xcodegen generate
 fi
 if [[ "${1:-}" == "device" ]]; then
@@ -15,4 +15,4 @@ items = [d for runtime,group in json.load(sys.stdin)["devices"].items() if ".iOS
 if not items: sys.exit("No iPhone simulator found")
 print(next((d for d in items if d["state"]=="Booted"),items[-1])["udid"])')}
 if [[ $# == 0 ]]; then set -- build; fi
-xcodebuild -project Isle.xcodeproj -scheme Isle -configuration Debug -destination "id=$sim" -derivedDataPath Build/Sim -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO "$@"
+xcodebuild -project NetIsle.xcodeproj -scheme NetIsle -configuration Debug -destination "id=$sim" -derivedDataPath Build/Sim -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO "$@"

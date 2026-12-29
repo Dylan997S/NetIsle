@@ -1,12 +1,12 @@
-# Isle 2.1.0 · Web console
+# NetIsle 2.2.0 · Web console
 
 [简体中文](使用说明.md)
 
 Use this console on the computer that has access to your devices. The browser talks to a local Node service on the same machine.
 
-## Open Isle
+## Open NetIsle
 
-On macOS, keep this folder together and open **Open Isle.command**. Node.js 22 or later must already be available. The console opens at [127.0.0.1:47852](http://127.0.0.1:47852/). Keep the terminal open while using it. Press Control + C in that window to stop.
+On macOS, keep this folder together and open **Open NetIsle.command**. Node.js 22 or later must already be available. The console opens at [127.0.0.1:47852](http://127.0.0.1:47852/). Keep the terminal open while using it. Press Control + C in that window to stop.
 
 On another computer with Node.js 22 or later, run the following command in this folder and use the local URL printed at startup. No npm packages are required.
 
@@ -14,7 +14,7 @@ On another computer with Node.js 22 or later, run the following command in this 
 node server.cjs
 ```
 
-Choose **Explore demo** to work with isolated sample devices. The separate `Isle-Showcase.html` file in the release works offline with fictional devices only. It uses its own preference keys. TCP checks, the Tailscale client check and live task fetches require the full console.
+Choose **Explore demo** to work with isolated sample devices. The separate `NetIsle-Showcase.html` file in the release works offline with fictional devices only. It uses its own preference keys. TCP checks, the Tailscale client check and live task fetches require the full console.
 
 ## Interface sounds
 
@@ -38,7 +38,7 @@ Only interface and demo labels change. Your own site names, device names, task t
 
 Connect Tailscale on this computer first. Use a unique node address or full MagicDNS name for each device, either as the main address or alongside a LAN address. Identify short names explicitly. You can give each service a separate Tailscale port.
 
-Select a subnet route only if it is already configured. For overlapping sites, use unique node addresses or an existing 4via6 mapping. Ambiguous or missing remote paths stay on hold. Isle never changes your routes or access rules.
+Select a subnet route only if it is already configured. For overlapping sites, use unique node addresses or an existing 4via6 mapping. Ambiguous or missing remote paths stay on hold. NetIsle never changes your routes or access rules.
 
 Multi-site and Tailscale libraries default to Away on first import, reload or after 3 minutes in the background. Selecting your current site prefers LAN there and Tailscale elsewhere. A Tailscale label identifies the chosen target. The optional client check reads the local client state without listing peers. Neither establishes that a particular service is available.
 

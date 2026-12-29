@@ -28,4 +28,4 @@ Exports are **plain text**. Transfer them privately, keep backups you control an
 
 网页控制台只适合可信的单用户电脑。本机程序仍可能访问接口。请勿把端口转发到局域网、隧道或公网。已有的 Tailscale 连接和系统访问规则决定实际权限。切换地点后先复核目标，检测通过只表示当时能建立 TCP 连接。
 
-导出文件为明文。只导入可信文件，逐项确认地址和路径，账号密码由目标客户端管理。公开演示请用随发行版提供的 `Isle-Showcase.html`。
+导出文件为明文。只导入可信文件，逐项确认地址和路径，账号密码由目标客户端管理。公开演示请用随发行版提供的 `NetIsle-Showcase.html`。

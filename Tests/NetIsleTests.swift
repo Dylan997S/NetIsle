@@ -2,9 +2,9 @@ import Network
 import SwiftUI
 import XCTest
 
-@testable import Isle
+@testable import NetIsle
 
-final class IsleTests: XCTestCase {
+final class NetIsleTests: XCTestCase {
     func device(_ name: String = "NAS", host: String = "nas.local", port: Int = 5001) -> Device {
         Device(name: name, hardware: .nas, group: "港湾", host: host, services: [Service(.https, port)])
     }

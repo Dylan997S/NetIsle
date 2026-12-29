@@ -7,7 +7,7 @@ import json
 
 src = Path(__file__).resolve().parents[1] / 'Web'
 ap = ArgumentParser(description=__doc__)
-ap.add_argument('output', nargs='?', type=Path, default=src.parent / 'Delivery' / 'Isle-Demo.html')
+ap.add_argument('output', nargs='?', type=Path, default=src.parent / 'Delivery' / 'NetIsle-Demo.html')
 ap.add_argument('language', nargs='?', choices=('system','en','zh-Hans'), default='system')
 ap.add_argument('--showcase', action='store_true', help='Use only sample data and hide import and export controls')
 opts = ap.parse_args()
@@ -23,7 +23,7 @@ html = html.replace('<html lang="zh-Hans">', '<html '+attrs+'>')
 assets = {}
 for names, ext, mime in [
     ('harbor morning aurora','jpg','image/jpeg'),
-    ('isle','svg','image/svg+xml'),
+    ('netisle','svg','image/svg+xml'),
     ('hub laptop mac monitor nas other router server tower','png','image/png'),
     ('switch confirm','wav','audio/wav'),
 ]:
@@ -34,7 +34,7 @@ for names, ext, mime in [
 css = (src/'style.css').read_text(encoding='utf-8')
 for name in ('harbor', 'morning', 'aurora'):
     css = css.replace('assets/'+name+'.jpg', assets.pop(name))
-html = html.replace('href="assets/isle.svg"', 'href="'+assets['isle']+'"')
+html = html.replace('href="assets/netisle.svg"', 'href="'+assets['netisle']+'"')
 html = html.replace('<link rel="stylesheet" href="style.css">', '<style>'+css+'</style>')
 code = '\nwindow.ISLE_ASSETS='+json.dumps(assets,separators=(',',':'))+';\n'
 for name in ['i18n','core','icons','effects','app']:

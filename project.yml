@@ -1,4 +1,4 @@
-name: Isle
+name: NetIsle
 options:
   bundleIdPrefix: org.isleproject
   createIntermediateGroups: true
@@ -10,8 +10,8 @@ settings:
     SWIFT_VERSION: "5.0"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: ""
-    MARKETING_VERSION: "2.1.0"
-    CURRENT_PROJECT_VERSION: "22"
+    MARKETING_VERSION: "2.2.0"
+    CURRENT_PROJECT_VERSION: "23"
     TARGETED_DEVICE_FAMILY: "1"
     SUPPORTS_MACCATALYST: NO
     SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
@@ -19,7 +19,7 @@ settings:
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     ENABLE_PREVIEWS: NO
 targets:
-  Isle:
+  NetIsle:
     type: application
     platform: iOS
     sources:
@@ -27,13 +27,13 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Isle
+        CFBundleDisplayName: NetIsle
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleLocalizations: [zh-Hans, en]
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSLocalNetworkUsageDescription: Isle uses your local network to show Bonjour services you choose and check connections to your saved devices.
+        NSLocalNetworkUsageDescription: NetIsle uses your local network to show Bonjour services you choose and check connections to your saved devices.
         NSBonjourServices: [_http._tcp, _https._tcp, _smb._tcp, _ssh._tcp, _rfb._tcp]
         NSFaceIDUsageDescription: Use Face ID to protect your device list and connection history.
         UIApplicationSceneManifest:
@@ -44,34 +44,34 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
-  IsleTests:
+  NetIsleTests:
     type: bundle.unit-test
     platform: iOS
     sources: [Tests]
     dependencies:
-      - target: Isle
+      - target: NetIsle
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
-  IsleUITests:
+  NetIsleUITests:
     type: bundle.ui-testing
     platform: iOS
     sources: [UITests]
     dependencies:
-      - target: Isle
+      - target: NetIsle
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
-        TEST_TARGET_NAME: Isle
+        TEST_TARGET_NAME: NetIsle
 schemes:
-  Isle:
+  NetIsle:
     build:
       targets:
-        Isle: all
-        IsleTests: [test]
-        IsleUITests: [test]
+        NetIsle: all
+        NetIsleTests: [test]
+        NetIsleUITests: [test]
     test:
       gatherCoverageData: false
       targets:
-        - IsleTests
-        - IsleUITests
+        - NetIsleTests
+        - NetIsleUITests

@@ -85,9 +85,9 @@ struct Welcome: View {
                         Brand(size: 30)
                         Text(L("网屿")).font(.title2.bold())
                         if library.language.resolved() == .chinese {
-                            Text("ISLE").tracking(3).font(.caption.bold()).foregroundStyle(Color.faint)
+                            Text("NETISLE").tracking(1.7).font(.caption.bold()).foregroundStyle(Color.faint)
                         }
-                        Pill(title: "2.0", color: .sea)
+                        Pill(title: "2.2", color: .sea)
                         Spacer()
                         LanguagePicker(compact: true)
                     }.padding(.top, 12)

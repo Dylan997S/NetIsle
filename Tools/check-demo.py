@@ -81,7 +81,7 @@ def check(browser, demo, locale, width):
 
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
-        demo=Path(temp)/'Isle-Showcase.html'
+        demo=Path(temp)/'NetIsle-Showcase.html'
         subprocess.run([sys.executable, Path(__file__).parent/'web-preview.py',demo,'system','--showcase'],check=True)
         browser=pw.chromium.launch(executable_path=os.environ.get('ISLE_CHROMIUM'))
         try:

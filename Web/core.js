@@ -1,8 +1,8 @@
 'use strict';
 // A dependency-free data model used in the browser and by the loopback host.
-const Isle = (() => {
+const NetIsle = (() => {
   // Node keeps canonical messages. Each HTTP response chooses its own locale.
-  const { tr } = typeof module !== 'undefined' ? require('./i18n.js') : IsleText;
+  const { tr } = typeof module !== 'undefined' ? require('./i18n.js') : NetIsleText;
   const hardware = {
     nas: 'NAS',
     get server() {
@@ -639,4 +639,4 @@ const Isle = (() => {
     example,
   };
 })();
-if (typeof module !== 'undefined') module.exports = Isle;
+if (typeof module !== 'undefined') module.exports = NetIsle;

@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Isle</string>
+	<string>NetIsle</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -36,7 +36,7 @@
 	<key>NSFaceIDUsageDescription</key>
 	<string>Use Face ID to protect your device list and connection history.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Isle uses your local network to show Bonjour services you choose and check connections to your saved devices.</string>
+	<string>NetIsle uses your local network to show Bonjour services you choose and check connections to your saved devices.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

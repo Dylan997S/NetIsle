@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Isle
+@testable import NetIsle
 
 final class SitesTests: XCTestCase {
     private func pair() -> [Device] {

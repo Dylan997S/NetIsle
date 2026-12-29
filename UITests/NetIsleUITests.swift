@@ -1,7 +1,7 @@
 import Network
 import XCTest
 
-final class IsleUITests: XCTestCase {
+final class NetIsleUITests: XCTestCase {
     var app: XCUIApplication!
     override func setUpWithError() throws {
         continueAfterFailure = false
@@ -195,7 +195,7 @@ final class IsleUITests: XCTestCase {
                         return
                     }
                     let page =
-                        "<html><meta name='viewport' content='width=device-width'><title>Isle Check</title><h1>Isle local handoff</h1></html>"
+                        "<html><meta name='viewport' content='width=device-width'><title>NetIsle Check</title><h1>NetIsle local handoff</h1></html>"
                     let content =
                         "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: \(page.utf8.count)\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n"
                         + page
@@ -215,7 +215,7 @@ final class IsleUITests: XCTestCase {
             tap(app.buttons["在浏览器中打开"])
             let browser = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
             XCTAssertTrue(browser.wait(for: .runningForeground, timeout: 12))
-            XCTAssertTrue(browser.staticTexts["Isle local handoff"].waitForExistence(timeout: 12))
+            XCTAssertTrue(browser.staticTexts["NetIsle local handoff"].waitForExistence(timeout: 12))
             app.activate()
             XCTAssertTrue(app.buttons["quick.Lab Box.http"].waitForExistence(timeout: 6))
             tap(app.buttons["card.Lab Box"])
@@ -240,7 +240,7 @@ final class IsleUITests: XCTestCase {
     }
 }
 
-extension IsleUITests {
+extension NetIsleUITests {
     func testEnglishTour() {
         app.launchArguments = ["-isolated", "-resetLanguage", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()

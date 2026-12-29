@@ -41,7 +41,7 @@ def main():
     assert all(k == v for k, v in zh.items())
     source = "\n".join(p.read_text() for p in sorted(APP.glob("*.swift")))
     verify(en, literal_keys(source, "L") | {"全部", "常用", "可达", "异常", "待检测"}, "SwiftUI")
-    for lang, title in (("zh-Hans", "网屿"), ("en", "Isle")):
+    for lang, title in (("zh-Hans", "网屿"), ("en", "NetIsle")):
         info = swift_table(lang, "InfoPlist")
         assert info["CFBundleDisplayName"] == title
         for key in ("NSLocalNetworkUsageDescription", "NSFaceIDUsageDescription"):

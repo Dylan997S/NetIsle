@@ -1,7 +1,7 @@
 import Foundation
 
 /// This preference is per installation. It never enters a device archive or the route model.
-enum IsleLanguage: String, CaseIterable, Identifiable {
+enum NetIsleLanguage: String, CaseIterable, Identifiable {
     case system
     case english = "en"
     case chinese = "zh-Hans"
@@ -63,11 +63,11 @@ enum IsleLanguage: String, CaseIterable, Identifiable {
 
 /// Only pass static interface text or a known UI key here. User data goes in the arguments.
 func L(_ key: String, _ values: Any...) -> String {
-    IsleLanguage.stored.render(key, values)
+    NetIsleLanguage.stored.render(key, values)
 }
 
 func siteSummary(_ sites: Int, _ devices: Int) -> String {
-    if IsleLanguage.stored.resolved() == .english {
+    if NetIsleLanguage.stored.resolved() == .english {
         let siteText = sites == 1 ? L("1 个地点") : L("{0} 个地点", sites)
         let deviceText = devices == 1 ? L("1 台设备") : L("{0} 台设备", devices)
         return siteText + "   ·   " + deviceText

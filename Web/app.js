@@ -2,16 +2,16 @@
 (() => {
   const $ = (s, p = document) => p.querySelector(s),
     $$ = (s, p = document) => [...p.querySelectorAll(s)];
-  const { tr } = IsleText;
-  const isEnglish = () => IsleText.current() === 'en';
-  const C = Isle,
+  const { tr } = NetIsleText;
+  const isEnglish = () => NetIsleText.current() === 'en';
+  const C = NetIsle,
     root = $('#root'),
     modal = $('#sheet'),
     showcase = document.documentElement.dataset.showcase === 'true',
     preview = showcase || location.protocol === 'file:',
     assets = window.ISLE_ASSETS || {};
   const art = (kind) =>
-    assets[kind] || 'assets/' + kind + (kind === 'harbor' ? '.jpg' : kind === 'isle' ? '.svg' : '.png');
+    assets[kind] || 'assets/' + kind + (kind === 'harbor' ? '.jpg' : kind === 'netisle' ? '.svg' : '.png');
   const model = (d, cls = '') => `<img draggable="false" class="model ${cls}" alt="" src="${art(d.hardware)}">`;
   const esc = (s) =>
     String(s ?? '').replace(
@@ -24,7 +24,7 @@
     `<button type="button" class="${cls}" ${attr(a, id, title)}>${html}</button>`;
   const iconBtn = (a, g, title, id = '', cls = '') => button(a, icon(g, 18), 'square ' + cls, id, title);
   const logo = () =>
-    `<div class="brand"><img src="${art('isle')}" alt=""><b>${tr('网屿')}</b>${isEnglish() ? '' : '<small>ISLE</small>'}</div>`;
+    `<div class="brand"><img src="${art('netisle')}" alt=""><b>${tr('网屿')}</b>${isEnglish() ? '' : '<small>NETISLE</small>'}</div>`;
   const siteIcon = (g) =>
     /家|港湾|home|harbor/i.test(g)
       ? 'home'
@@ -149,7 +149,7 @@
       headers: {
         'Content-Type': 'application/json',
         'X-Isle-Client': '2',
-        'Accept-Language': IsleText.current(),
+        'Accept-Language': NetIsleText.current(),
       },
       body: JSON.stringify(payload),
       signal,
@@ -733,7 +733,7 @@
     root.innerHTML = data.devices.length
       ? sidebar() +
         `<main>${toolbar()}${{ home, devices: library, atlas, events: historyView }[page]()}
-   <footer>${tr('网屿 2.1.0')} <em>·</em> ${data.demo ? tr('演示网络 · 示例数据与实际清单隔离') : preview ? tr('离线版 · 只能在本机控制台检测服务') : tr('本机控制台 · 服务状态来自 TCP 检测')}
+   <footer>${tr('网屿 2.2.0')} <em>·</em> ${data.demo ? tr('演示网络 · 示例数据与实际清单隔离') : preview ? tr('离线版 · 只能在本机控制台检测服务') : tr('本机控制台 · 服务状态来自 TCP 检测')}
    ${button('settings', tr('设置与清单'), 'small-link')}</footer></main>`
       : welcome();
     root.setAttribute('aria-busy', 'false');
@@ -995,7 +995,7 @@
     return { system: tr('跟随系统'), en: 'English', 'zh-Hans': '简体中文' };
   }
   function languageButton(inSettings = false) {
-    const current = languageNames()[IsleText.preference];
+    const current = languageNames()[NetIsleText.preference];
     return inSettings
       ? button(
           'language',
@@ -1024,7 +1024,7 @@
         Object.entries(languageNames())
           .map(
             ([id, label]) =>
-              `<button type="button" class="choice ${id === IsleText.preference ? 'active' : ''}" ${attr('language-select', id)} lang="${id === 'system' ? IsleText.current() : id}" aria-pressed="${id === IsleText.preference}">${icon(id === IsleText.preference ? 'checkbox' : 'globe', 20)}${label}</button>`,
+              `<button type="button" class="choice ${id === NetIsleText.preference ? 'active' : ''}" ${attr('language-select', id)} lang="${id === 'system' ? NetIsleText.current() : id}" aria-pressed="${id === NetIsleText.preference}">${icon(id === NetIsleText.preference ? 'checkbox' : 'globe', 20)}${label}</button>`,
           )
           .join('') +
         '</div>',
@@ -1034,9 +1034,9 @@
   }
   function selectLanguage(id) {
     const from = modal.dataset.langOrigin;
-    const langBefore = IsleText.current();
-    const saved = IsleText.choose(id);
-    if (langBefore !== IsleText.current() && data.demo) {
+    const langBefore = NetIsleText.current();
+    const saved = NetIsleText.choose(id);
+    if (langBefore !== NetIsleText.current() && data.demo) {
       // These are fixed sample records only. Sites can reuse the same LAN address.
       const localized = C.example(false),
         sites = new Map();
@@ -1064,10 +1064,10 @@
     sheet(
       'settings',
       tr('设置与清单'),
-      `<div class="about">${logo()}<span class="tag">2.1.0</span></div>
+      `<div class="about">${logo()}<span class="tag">2.2.0</span></div>
  <p class="explain">${data.demo ? tr('使用独立示例，不读取真实设备。') : preview ? tr('离线浏览器 · 仅在本浏览器存储') : tr('本机控制台 · 仅在这台电脑存储')}</p>
  ${languageButton(true)}
- <button type="button" class="choice sound-option" ${attr('sounds')} role="switch" aria-checked="${IsleSounds.enabled()}" title="${tr('切换连接路径、保存设备和固定入口时播放轻声提示。')}">
+ <button type="button" class="choice sound-option" ${attr('sounds')} role="switch" aria-checked="${NetIsleSounds.enabled()}" title="${tr('切换连接路径、保存设备和固定入口时播放轻声提示。')}">
    ${icon('speaker', 22)}${tr('操作音效')}<span class="spacer"></span><span aria-hidden="true" class="sound-slider"></span>
  </button>
  ${button('path', icon('mesh', 22) + `${tr('连接路径')}<span class="spacer"></span><small>` + esc(routeLabel()) + '</small>' + icon('right', 15), 'choice')}
@@ -1228,7 +1228,7 @@
       const d = C.validateDevice(draft);
       const next = editID ? data.devices.map((z) => (z.id === editID ? d : z)) : data.devices.concat([d]);
       C.clean({ devices: next, site: data.site });
-      const savedCue = IsleSounds.prepare('confirm');
+      const savedCue = NetIsleSounds.prepare('confirm');
       if (await save({ devices: next, site: data.site })) {
         savedCue();
         if (site && site !== d.group) site = d.group;
@@ -1415,12 +1415,12 @@
           }
           break;
         case 'sounds':
-          IsleSounds.setEnabled(!IsleSounds.enabled());
-          el.setAttribute('aria-checked', String(IsleSounds.enabled()));
+          NetIsleSounds.setEnabled(!NetIsleSounds.enabled());
+          el.setAttribute('aria-checked', String(NetIsleSounds.enabled()));
           break;
         case 'site': {
           const changed = data.site !== id;
-          const cue = changed ? IsleSounds.prepare('switch') : null;
+          const cue = changed ? NetIsleSounds.prepare('switch') : null;
           const next = C.place({ devices: data.devices }, id);
           if (await save(next)) {
             cue?.();
@@ -1541,7 +1541,7 @@
             break;
           }
           if (d.useVPN === proposed.useVPN) break;
-          const cue = IsleSounds.prepare('switch');
+          const cue = NetIsleSounds.prepare('switch');
           if (await mutate(detailID, (d) => (d.useVPN = proposed.useVPN))) {
             cue();
             detail(detailID, historyID);
@@ -1550,7 +1550,7 @@
         }
         case 'pin': {
           const { d, s } = find(id);
-          const cue = IsleSounds.prepare('confirm');
+          const cue = NetIsleSounds.prepare('confirm');
           if (await mutate(d.id, (item) => (item.services.find((q) => q.id === s.id).pinned = !s.pinned))) {
             cue();
             const offset = modal.scrollTop;
@@ -1562,7 +1562,7 @@
         }
         case 'make-primary': {
           const { d, s } = find(id);
-          const cue = IsleSounds.prepare('confirm');
+          const cue = NetIsleSounds.prepare('confirm');
           if (
             await mutate(d.id, (item) => {
               item.services = [s, ...item.services.filter((p) => p.id !== s.id)];

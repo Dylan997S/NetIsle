@@ -24,7 +24,7 @@ const files = new Map([
   ['/assets/confirm.wav', 'assets/confirm.wav'],
   ...Object.keys(Core.hardware).map((k) => ['/assets/' + k + '.png', 'assets/' + k + '.png']),
   ...['harbor', 'morning', 'aurora'].map((k) => ['/assets/' + k + '.jpg', 'assets/' + k + '.jpg']),
-  ['/assets/isle.svg', 'assets/isle.svg'],
+  ['/assets/netisle.svg', 'assets/netisle.svg'],
 ]);
 const type = {
   html: 'text/html; charset=utf-8',
@@ -382,7 +382,7 @@ if (require.main === module) {
     process.exitCode = 1;
   });
   server.listen(port, ip, () => {
-    console.log(tr('网屿 2.1.0   ') + addr + tr('\n仅在这台电脑上运行。按 Control + C 停止。'));
+    console.log(tr('网屿 2.2.0   ') + addr + tr('\n仅在这台电脑上运行。按 Control + C 停止。'));
     if (process.argv.includes('--open')) execFile('/usr/bin/open', [addr]);
   });
 }

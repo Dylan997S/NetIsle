@@ -33,7 +33,7 @@ def tap(page, action, ident=None, area=""):
 
 def check(page, lang):
     assert page.locator("html").get_attribute("lang") == lang
-    assert page.title() == ("Isle · My Network" if lang == "en" else "网屿 · 网络管理")
+    assert page.title() == ("NetIsle · My Network" if lang == "en" else "网屿 · 网络管理")
 
 
 def welcome(page, code):
@@ -115,7 +115,7 @@ def imported(page, path):
     tap(page, "export", area="#sheet")
     with page.expect_download() as saved:
         tap(page, "download")
-    assert saved.value.suggested_filename == "Isle-Devices.json"
+    assert saved.value.suggested_filename == "NetIsle-Devices.json"
     result = json.loads(saved.value.path().read_bytes())
     assert result["devices"][0]["name"] == "港湾 NAS"
     assert result["devices"][0]["services"][0]["title"] == "相册备份"
@@ -127,9 +127,9 @@ def imported(page, path):
 
 
 def run():
-    with tempfile.TemporaryDirectory(prefix="Isle-Languages-") as tmp, sync_playwright() as p:
+    with tempfile.TemporaryDirectory(prefix="NetIsle-Languages-") as tmp, sync_playwright() as p:
         tmp = Path(tmp)
-        preview = tmp / "Isle.html"
+        preview = tmp / "NetIsle.html"
         subprocess.run([sys.executable, BASE/"Tools/web-preview.py", preview],check=True)
         browser = p.chromium.launch(executable_path=os.environ.get("ISLE_CHROMIUM"))
         errors = []

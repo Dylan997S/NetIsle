@@ -1,6 +1,6 @@
 'use strict';
 // Decode our two short mono samples on demand. No autoplay or third-party requests.
-const IsleSounds = (() => {
+const NetIsleSounds = (() => {
   const preference = document.documentElement.dataset.showcase === 'true'
     ? 'isle.demo.interfaceSounds' : 'isle.interfaceSounds';
   const buffers = new Map();

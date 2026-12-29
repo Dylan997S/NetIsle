@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1BEB0A22AC6A75B301BEC280"
-               BuildableName = "Isle.app"
-               BlueprintName = "Isle"
-               ReferencedContainer = "container:Isle.xcodeproj">
+               BlueprintIdentifier = "6702DAB4215542B72AD380A3"
+               BuildableName = "NetIsle.app"
+               BlueprintName = "NetIsle"
+               ReferencedContainer = "container:NetIsle.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -29,10 +29,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "EE8EA054FE35A069C615B22D"
-               BuildableName = "IsleTests.xctest"
-               BlueprintName = "IsleTests"
-               ReferencedContainer = "container:Isle.xcodeproj">
+               BlueprintIdentifier = "CEADE13B82080B47965101D9"
+               BuildableName = "NetIsleTests.xctest"
+               BlueprintName = "NetIsleTests"
+               ReferencedContainer = "container:NetIsle.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -43,10 +43,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "E3E65FAA80A1A514D1DCD976"
-               BuildableName = "IsleUITests.xctest"
-               BlueprintName = "IsleUITests"
-               ReferencedContainer = "container:Isle.xcodeproj">
+               BlueprintIdentifier = "C271D20E3B41CA761F034F85"
+               BuildableName = "NetIsleUITests.xctest"
+               BlueprintName = "NetIsleUITests"
+               ReferencedContainer = "container:NetIsle.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -60,10 +60,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1BEB0A22AC6A75B301BEC280"
-            BuildableName = "Isle.app"
-            BlueprintName = "Isle"
-            ReferencedContainer = "container:Isle.xcodeproj">
+            BlueprintIdentifier = "6702DAB4215542B72AD380A3"
+            BuildableName = "NetIsle.app"
+            BlueprintName = "NetIsle"
+            ReferencedContainer = "container:NetIsle.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -72,10 +72,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "EE8EA054FE35A069C615B22D"
-               BuildableName = "IsleTests.xctest"
-               BlueprintName = "IsleTests"
-               ReferencedContainer = "container:Isle.xcodeproj">
+               BlueprintIdentifier = "CEADE13B82080B47965101D9"
+               BuildableName = "NetIsleTests.xctest"
+               BlueprintName = "NetIsleTests"
+               ReferencedContainer = "container:NetIsle.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -83,10 +83,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "E3E65FAA80A1A514D1DCD976"
-               BuildableName = "IsleUITests.xctest"
-               BlueprintName = "IsleUITests"
-               ReferencedContainer = "container:Isle.xcodeproj">
+               BlueprintIdentifier = "C271D20E3B41CA761F034F85"
+               BuildableName = "NetIsleUITests.xctest"
+               BlueprintName = "NetIsleUITests"
+               ReferencedContainer = "container:NetIsle.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -107,10 +107,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1BEB0A22AC6A75B301BEC280"
-            BuildableName = "Isle.app"
-            BlueprintName = "Isle"
-            ReferencedContainer = "container:Isle.xcodeproj">
+            BlueprintIdentifier = "6702DAB4215542B72AD380A3"
+            BuildableName = "NetIsle.app"
+            BlueprintName = "NetIsle"
+            ReferencedContainer = "container:NetIsle.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -124,10 +124,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1BEB0A22AC6A75B301BEC280"
-            BuildableName = "Isle.app"
-            BlueprintName = "Isle"
-            ReferencedContainer = "container:Isle.xcodeproj">
+            BlueprintIdentifier = "6702DAB4215542B72AD380A3"
+            BuildableName = "NetIsle.app"
+            BlueprintName = "NetIsle"
+            ReferencedContainer = "container:NetIsle.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

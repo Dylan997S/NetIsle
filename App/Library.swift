@@ -139,11 +139,11 @@ enum Panel: Identifiable {
             notice = Notice(L("无法读取本地清单，已暂停写入以保留原文件。请解锁手机并重新打开网屿。"))
         }
     }
-    private(set) var language = IsleLanguage.stored
-    func chooseLanguage(_ option: IsleLanguage) {
+    private(set) var language = NetIsleLanguage.stored
+    func chooseLanguage(_ option: NetIsleLanguage) {
         guard language != option else { return }
         let previous = language.resolved()
-        UserDefaults.standard.set(option.rawValue, forKey: IsleLanguage.key)
+        UserDefaults.standard.set(option.rawValue, forKey: NetIsleLanguage.key)
         language = option
         toast = nil
         guard option.resolved() != previous, var demoData = example else { return }

@@ -1,13 +1,13 @@
-# Isle 2.1.0
+# NetIsle 2.2.0
 
-[Isle](../README.md) · [简体中文](zh-Hans.md) · [Web console guide](../Web/README.md)
+[NetIsle](../README.md) · [简体中文](zh-Hans.md) · [Web console guide](../Web/README.md)
 
-Isle puts your home, studio and cabin in one device library. A native iPhone app and a local web console share the same JSON format. Each client uses its own network connection.
+NetIsle groups your PCs, Macs, servers, routers and storage by site. A native iPhone app and a local web console share the same JSON format. Each client uses its own network connection.
 
 ## See it in action
 
 1. On the welcome screen, choose **Explore the demo** on iPhone or **Explore demo** on the web. The sample library is separate from your own. It never contacts the example addresses.
-2. Look for **Cabin NAS**. SSH has timed out, but DSM and file sharing are still reachable. Select **Open DSM** to preview the handoff.
+2. In **Network map**, open the studio PC, the Harbor server and the cabin gateway. Compare their Remote Desktop, Proxmox and router shortcuts. Check the Mac and the NAS for screen sharing and file sharing.
 3. Choose **Tailscale → Local & remote addresses**. Harbor and Cabin deliberately reuse a LAN address. Their Tailscale destinations are different.
 4. Choose **Cabin** as your current network. Only devices at that site switch to LAN. Return to **Away** to see the saved Tailscale checks again.
 5. Open **Network map**, **Activity** and **Tasks**. Try the Mist, Dusk or Aurora theme in Settings.
@@ -20,15 +20,15 @@ By default, choosing a different route plays a quiet tick. Saving a device or a 
 
 Use the globe on the welcome screen or **Settings → Language** at any time. System follows the device or browser language list, with English as the fallback. Choose English or 简体中文 to override it. Each installation or browser remembers its own choice.
 
-The app name, permission alerts and system file picker follow the iOS language for the app. Changing the in-app language translates Isle’s own controls and demo labels. It preserves your device names, site names, service titles, task titles and addresses.
+The app name, permission alerts and system file picker follow the iOS language for the app. Changing the in-app language translates NetIsle’s own controls and demo labels. It preserves your device names, site names, service titles, task titles and addresses.
 
 ## Connect your own sites
 
-- Connect Tailscale on the iPhone or computer first. Isle uses the addresses and routes already available to that system. It does not sign you into Tailscale or alter the tunnel, access controls or subnet routes.
-- Add a device or import a JSON library from Isle 1.0 or 2.0. On iPhone you can also choose a Bonjour service advertised nearby. Isle supports 120 devices, 1–8 services per device and files up to 1 MB.
+- Connect Tailscale on the iPhone or computer first. NetIsle uses the addresses and routes already available to that system. It does not sign you into Tailscale or alter the tunnel, access controls or subnet routes.
+- Add a device or import a JSON library from NetIsle 1.0 or 2.0. On iPhone you can also choose a Bonjour service advertised nearby. NetIsle supports 120 devices, 1–8 services per device and files up to 1 MB.
 - Set a site and a primary host for each device. For remote access, use a unique Tailscale IP or a full MagicDNS hostname. Short names need an explicit address type. A service can have a different port on the Tailscale path.
 - For existing subnet routes, label the second address as a subnet route. If two sites reuse a LAN address, give them distinct Tailscale targets. A missing or conflicting route puts the service on hold. A failed check never causes an automatic jump to another site.
-- **Filter by site** controls the view. **Network path** selects your current network. With multiple sites or Tailscale targets, start in Away mode. Choose a site when physically there. Isle returns to Away on relaunch or after 3 minutes in the background.
+- **Filter by site** controls the view. **Network path** selects your current network. With multiple sites or Tailscale targets, start in Away mode. Choose a site when physically there. NetIsle returns to Away on relaunch or after 3 minutes in the background.
 
 ## Read status and open services
 
@@ -44,6 +44,6 @@ Exports contain plain-text addresses, services, paths and pins. They exclude che
 
 ## Build and test
 
-Open [Isle.xcodeproj](../Isle.xcodeproj) in Xcode. The public project leaves the signing team blank. Use a simulator or your own signing identity and a unique bundle ID. The public build has a separate app sandbox. Use a private export to migrate an existing library.
+Open [NetIsle.xcodeproj](../NetIsle.xcodeproj) in Xcode. The public project leaves the signing team blank. Use a simulator or your own signing identity and a unique bundle ID. The public build has a separate app sandbox. Use a private export to migrate an existing library.
 
 See [Contributing](../CONTRIBUTING.md) for the build, checks and single-file export. Read the [security notes](../SECURITY.md) before using shared computers or transferring data.

@@ -5,7 +5,7 @@ struct LanguagePicker: View {
     var compact = false
     var body: some View {
         Menu {
-            ForEach(IsleLanguage.allCases) { option in
+            ForEach(NetIsleLanguage.allCases) { option in
                 Button {
                     library.chooseLanguage(option)
                 } label: {

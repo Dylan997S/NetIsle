@@ -2,7 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 @main
-struct IsleApp: App {
+struct NetIsleApp: App {
     @State private var library: Library
     @Environment(\.scenePhase) private var phase
     init() {
@@ -10,7 +10,7 @@ struct IsleApp: App {
             let arguments = ProcessInfo.processInfo.arguments
             let fake = arguments.contains("-isolated")
             if fake && arguments.contains("-resetLanguage") {
-                UserDefaults.standard.removeObject(forKey: IsleLanguage.key)
+                UserDefaults.standard.removeObject(forKey: NetIsleLanguage.key)
             }
             let instance = Library(inMemory: fake)
             if fake {

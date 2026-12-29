@@ -199,8 +199,8 @@ struct Settings: View {
                 HStack(spacing: 15) {
                     Brand(size: 40)
                     VStack(alignment: .leading, spacing: 5) {
-                        Text(L("网屿  Isle")).font(.title3.bold())
-                        Text(L("版本 2.1.0 · 仅本机存储")).font(.footnote).foregroundStyle(Color.faint)
+                        Text(L("网屿  NetIsle")).font(.title3.bold())
+                        Text(L("版本 2.2.0 · 仅本机存储")).font(.footnote).foregroundStyle(Color.faint)
                     }
                 }.padding(.vertical, 8)
                 LanguagePicker()

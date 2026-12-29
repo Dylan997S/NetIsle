@@ -1,6 +1,6 @@
 import AVFAudio
 import XCTest
-@testable import Isle
+@testable import NetIsle
 
 final class InterfaceSoundTests: XCTestCase {
     @MainActor func testPlaybackRequiresActiveOptInAndQuietInterval() {

@@ -1,7 +1,7 @@
 'use strict';
 // All substitutions use static UI keys and a single pass. User-defined device,
 // site and service names are never looked up as translation keys.
-const IsleText = (() => {
+const NetIsleText = (() => {
   const english = Object.freeze({
     操作音效: 'Interface sounds',
     '切换连接路径、保存设备和固定入口时播放轻声提示。': 'Play soft sounds when switching paths, saving a device or pinning a service.',
@@ -50,7 +50,7 @@ const IsleText = (() => {
     '每台设备应有 1 至 8 个入口': 'Keep 1–8 services per device',
     '同一入口重复，请检查协议、端口与路径': 'Duplicate service. Check the protocol, port and path.',
     '清单不能超过 1 MB': 'The library can’t exceed 1 MB',
-    '请选择网屿 1.0 或 2.0 清单，最多 120 台设备': 'Choose an Isle 1.0 or 2.0 library with up to 120 devices',
+    '请选择网屿 1.0 或 2.0 清单，最多 120 台设备': 'Choose a NetIsle 1.0 or 2.0 library with up to 120 devices',
     所选地点不存在: 'This site doesn’t exist',
     '子网地址跨地点重复，请用独立 Tailscale IP 或已配置的 4via6 地址':
       'The same subnet IP appears at multiple sites. Use a unique Tailscale IP or a configured 4via6 address.',
@@ -76,7 +76,7 @@ const IsleText = (() => {
     山屋网关: 'Cabin Gateway',
     相册备份: 'Photo backup',
     虚拟机快照: 'VM snapshot',
-    网屿: 'Isle',
+    网屿: 'NetIsle',
     ' · 本地': ' · Local',
     暮色: 'Dusk',
     晨雾: 'Mist',
@@ -92,7 +92,7 @@ const IsleText = (() => {
     未能确认: 'Status unknown',
     未找到客户端: 'Client unavailable',
     '离线版没有本机检测服务，请使用「打开网屿」运行完整版':
-      'Open Isle.command to run checks in the local console',
+      'Open NetIsle.command to run checks in the local console',
     本机服务无法访问: 'Local console unavailable',
     '另一个窗口更新了清单，请保留需要的修改后刷新页面':
       'Another tab updated the library. Keep any changes you need, then reload.',
@@ -153,7 +153,7 @@ const IsleText = (() => {
     读取摘要: 'Fetch snapshot',
     任务摘要: 'Task snapshots',
     '来源为配置的 HTTPS 入口。超过三分钟标记为历史快照。网屿不会修改远程任务。':
-      'Snapshots come from the configured HTTPS service. After 3 minutes they appear as history. Isle cannot change remote tasks.',
+      'Snapshots come from the configured HTTPS service. After 3 minutes they appear as history. NetIsle cannot change remote tasks.',
     最近打开: 'Recent',
     快捷入口: 'Shortcuts',
     任务: 'Tasks',
@@ -203,7 +203,7 @@ const IsleText = (() => {
     '离线版 · 清单保存在此浏览器。检测服务请使用本机控制台。':
       'Offline · Your library stays in this browser. Run checks from the local console.',
     '本机控制台 · 清单仅保存在这台电脑。支持网屿 1.0 和 2.0 清单。':
-      'Local console · Your library stays on this computer. Supports Isle 1.0 and 2.0 files.',
+      'Local console · Your library stays on this computer. Supports NetIsle 1.0 and 2.0 files.',
     '每个地点，都在手边。': 'All your sites. One tap away.',
     '在家直连，外出用 Tailscale。': 'Use LAN nearby and Tailscale on the go.',
     '集中查看服务状态，回到上次的入口。': 'Check a service or pick up where you left off.',
@@ -230,10 +230,10 @@ const IsleText = (() => {
     检查本机: 'Check client',
     '演示不会连接设备。': 'Demo devices stay offline.',
     '多地或 Tailscale 清单会在重新打开页面或离开前台 3 分钟后回到外出模式。':
-      'For multi-site and Tailscale libraries, Isle returns to Away on reload or after 3 minutes in the background.',
+      'For multi-site and Tailscale libraries, NetIsle returns to Away on reload or after 3 minutes in the background.',
     '{0} / {1} 台已配置跨地点地址': '{0} / {1} set up for remote access',
     '选择当前所在网络。本地点使用局域网地址，其他地点使用 Tailscale。查看地点只改变筛选范围。':
-      'Select your current network. Isle uses LAN here and Tailscale elsewhere. Site filters only change which devices you see.',
+      'Select your current network. NetIsle uses LAN here and Tailscale elsewhere. Site filters only change which devices you see.',
     '请先在系统中连接 Tailscale。标签指选用的地址，不能证明隧道已连通。未配置目标时暂停连接。{0}':
       'Connect Tailscale separately. The label identifies the target address. It cannot confirm tunnel status. Devices without a valid path stay on hold. {0}',
     查看地点: 'Filter by site',
@@ -269,7 +269,7 @@ const IsleText = (() => {
     取消: 'Cancel',
     '演示 · 打开 ': 'Demo · Open ',
     知道了: 'Got it',
-    '演示仅显示目标，不会连接设备。': 'Preview only. Isle won’t contact this device.',
+    '演示仅显示目标，不会连接设备。': 'Preview only. NetIsle won’t contact this device.',
     此连接未加密: 'Unencrypted connection',
     交给本机客户端: 'Open in a local app',
     '请只在可信网络打开，避免在未加密连接中提交敏感信息。':
@@ -353,10 +353,10 @@ const IsleText = (() => {
     '已选 {0} 台': 'Selected: {0}',
     '文件不是有效的 JSON': 'Invalid JSON file',
     '清单超过 1 MB，请缩短部分路径。': 'This file exceeds 1 MB. Shorten some paths.',
-    '网屿设备清单.json': 'Isle-Devices.json',
+    '网屿设备清单.json': 'NetIsle-Devices.json',
     '演示网络使用示例数据，不连接设备': 'The demo uses sample data. No devices will be contacted.',
     '离线版不能检测端口，请从「打开网屿.command」运行本机控制台':
-      'Open Isle.command to run checks in the local console',
+      'Open NetIsle.command to run checks in the local console',
     当前路径没有可检测的入口: 'No services to check on this path',
     已停止本次检测: 'Checks stopped',
     '路径已过期，请刷新以核对最新清单': 'Path expired. Reload for the latest library.',
@@ -367,7 +367,7 @@ const IsleText = (() => {
     请在完整控制台中使用真实清单: 'Use your own library in the local console',
     '读取任务摘要？': 'Fetch task snapshot?',
     '\n仅读取此 HTTPS 地址的一份 JSON，不提交登录信息。':
-      '\nIsle will read one JSON document from this HTTPS address without sending sign-in details.',
+      '\nNetIsle will read one JSON document from this HTTPS address without sending sign-in details.',
     仅本次读取: 'Fetch once',
     已读取任务摘要: 'Task snapshot updated',
     已取消固定: 'Unpinned',
@@ -375,12 +375,12 @@ const IsleText = (() => {
     '移除 ': 'Remove ',
     '？': '?',
     '只从本机清单移除设备及其历史，设备本身不受影响。':
-      'Removes this device and its history from Isle. The device itself won’t change.',
+      'Removes this device and its history from NetIsle. The device itself won’t change.',
     移除: 'Remove',
     已移除设备: 'Device removed',
     '清空本机记录？': 'Clear local history?',
     '会清除全部检测、任务快照与最近打开记录，设备清单和固定入口保留。':
-      'This clears checks, task snapshots and recent items. Your devices and pins will stay in Isle.',
+      'This clears checks, task snapshots and recent items. Your devices and pins will stay in NetIsle.',
     清空: 'Clear',
     记录已清空: 'History cleared',
     '导出设备清单？': 'Export devices?',
@@ -391,7 +391,7 @@ const IsleText = (() => {
     已关闭前台检测: 'Automatic checks off',
     '已回到外出模式 · 仅用 Tailscale': 'Back in Away mode · Tailscale only',
     未能打开本机控制台: 'Couldn’t open the local console',
-    '。请重新启动「打开网屿」后刷新。': '. Restart Open Isle.command and reload.',
+    '。请重新启动「打开网屿」后刷新。': '. Restart Open NetIsle.command and reload.',
     缺少任务路径: 'Task path missing',
     来源或格式无效: 'Invalid source or format',
     摘要过大: 'Snapshot too large',
@@ -402,7 +402,7 @@ const IsleText = (() => {
     无效请求: 'Invalid request',
     仅允许本机访问: 'Local access only',
     缺少资源: 'Missing resource',
-    请从网屿控制台打开: 'Open this from the Isle console',
+    请从网屿控制台打开: 'Open this from the NetIsle console',
     '清单无法读取，未覆盖原数据': 'Couldn’t read the library. No data was overwritten.',
     '另一个窗口正在检测，请稍后重试': 'Another window is checking services. Try again shortly.',
     '清单已有更新，请刷新页面再操作': 'Library changed. Reload before continuing.',
@@ -424,7 +424,7 @@ const IsleText = (() => {
       '\nRunning on this computer only. Press Control + C to stop.',
     语言: 'Language',
     跟随系统: 'System',
-    '网屿 · 网络管理': 'Isle · My Network',
+    '网屿 · 网络管理': 'NetIsle · My Network',
     '1 个地点': '1 site',
     '1 台设备': '1 device',
     '1 个服务 · 状态未知': '1 service · unchecked',
@@ -438,8 +438,8 @@ const IsleText = (() => {
     '第 {0} 台设备 · {1}': 'Device {0} · {1}',
     '{0} 更新': 'Updated {0}',
     '{0} 个异常': '{0} failed',
-    '网屿 2.1.0': 'Isle 2.1.0',
-    '网屿 2.1.0   ': 'Isle 2.1.0   ',
+    '网屿 2.2.0': 'NetIsle 2.2.0',
+    '网屿 2.2.0   ': 'NetIsle 2.2.0   ',
   });
   const supported = ['system', 'en', 'zh-Hans'];
   const browser = typeof document !== 'undefined' && typeof window !== 'undefined';
@@ -513,4 +513,4 @@ const IsleText = (() => {
     },
   };
 })();
-if (typeof module !== 'undefined') module.exports = IsleText;
+if (typeof module !== 'undefined') module.exports = NetIsleText;

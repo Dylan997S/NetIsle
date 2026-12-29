@@ -1,17 +1,17 @@
 import XCTest
 
-@testable import Isle
+@testable import NetIsle
 
 final class LanguageTests: XCTestCase {
     func testSystemChoiceAndFormatting() {
-        XCTAssertEqual(IsleLanguage.system.resolved(["zh-Hans-CN", "en"]), .chinese)
-        XCTAssertEqual(IsleLanguage.system.resolved(["en-GB", "zh-Hans"]), .english)
-        XCTAssertEqual(IsleLanguage.system.resolved(["zh_TW"]), .chinese)
-        XCTAssertEqual(IsleLanguage.system.resolved(["fr-FR"]), .english)
-        XCTAssertEqual(IsleLanguage.english.resolved(["zh"]), .english)
-        XCTAssertEqual(IsleLanguage.chinese.resolved(["en"]), .chinese)
-        XCTAssertEqual(IsleLanguage.english.render("打开{0}的{1}", ["🌊 {1} %d", "DSM"]), "Open DSM on 🌊 {1} %d")
-        XCTAssertEqual(IsleLanguage.chinese.render("打开{0}的{1}", ["🌊 {1} %d", "DSM"]), "打开🌊 {1} %d的DSM")
+        XCTAssertEqual(NetIsleLanguage.system.resolved(["zh-Hans-CN", "en"]), .chinese)
+        XCTAssertEqual(NetIsleLanguage.system.resolved(["en-GB", "zh-Hans"]), .english)
+        XCTAssertEqual(NetIsleLanguage.system.resolved(["zh_TW"]), .chinese)
+        XCTAssertEqual(NetIsleLanguage.system.resolved(["fr-FR"]), .english)
+        XCTAssertEqual(NetIsleLanguage.english.resolved(["zh"]), .english)
+        XCTAssertEqual(NetIsleLanguage.chinese.resolved(["en"]), .chinese)
+        XCTAssertEqual(NetIsleLanguage.english.render("打开{0}的{1}", ["🌊 {1} %d", "DSM"]), "Open DSM on 🌊 {1} %d")
+        XCTAssertEqual(NetIsleLanguage.chinese.render("打开{0}的{1}", ["🌊 {1} %d", "DSM"]), "打开🌊 {1} %d的DSM")
     }
 
     func testLocalizedBundles() throws {
@@ -32,13 +32,13 @@ final class LanguageTests: XCTestCase {
                 XCTAssertFalse(text.isEmpty, key)
                 func slots(_ value: String) -> [String] {
                     let s = value as NSString
-                    return IsleLanguage.slots.matches(in: value, range: NSRange(location: 0, length: s.length))
+                    return NetIsleLanguage.slots.matches(in: value, range: NSRange(location: 0, length: s.length))
                         .map { s.substring(with: $0.range) }.sorted()
                 }
                 XCTAssertEqual(slots(text), slots(zh[key]!), key)
             }
             if table == "InfoPlist" {
-                XCTAssertEqual(en["CFBundleDisplayName"], "Isle")
+                XCTAssertEqual(en["CFBundleDisplayName"], "NetIsle")
                 XCTAssertEqual(zh["CFBundleDisplayName"], "网屿")
                 for key in ["NSFaceIDUsageDescription", "NSLocalNetworkUsageDescription"] {
                     XCTAssertNotEqual(en[key], zh[key])
@@ -51,8 +51,8 @@ final class LanguageTests: XCTestCase {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: url) }
         let app = Library(url: url)
-        let prior = UserDefaults.standard.string(forKey: IsleLanguage.key)
-        defer { UserDefaults.standard.set(prior, forKey: IsleLanguage.key) }
+        let prior = UserDefaults.standard.string(forKey: NetIsleLanguage.key)
+        defer { UserDefaults.standard.set(prior, forKey: NetIsleLanguage.key) }
         app.chooseLanguage(.chinese)
         let item = Device(
             name: "港湾 NAS", hardware: .nas, group: "山屋", host: "nas.example",

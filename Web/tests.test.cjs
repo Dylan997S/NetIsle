@@ -28,7 +28,7 @@ async function listen(server) {
   });
 }
 async function withConsole(t, opts = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'Isle-LocalTests-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'NetIsle-LocalTests-'));
   const server = create({ directory: dir, ...opts }),
     base = 'http://127.0.0.1:' + (await listen(server));
   t.after(() => {
@@ -320,7 +320,7 @@ test('language hints are per request and cannot change data or a concurrent resp
   const { base, send } = await withConsole(t);
   const file = await fetch(base + '/i18n.js');
   assert.equal(file.status, 200);
-  assert.ok((await file.text()).includes('IsleText'));
+  assert.ok((await file.text()).includes('NetIsleText'));
   const d = local('港湾 NAS', '山屋');
   d.services[0].title = '相册备份';
   const before = await send('save', { devices: [d], site: null, revision: 0 }, { 'Accept-Language': 'en-US' });

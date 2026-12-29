@@ -2813,7 +2813,7 @@ dialog #toast {
 
 /* Language controls are local to this browser. */
 html:lang(en) #root[aria-busy='true']:empty:after {
-  content: 'Isle';
+  content: 'NetIsle';
 }
 .brand-row {
   width: 100%;
@@ -3080,4 +3080,40 @@ html:lang(en) .node-label .crop {
 .sound-option[aria-checked="true"] .sound-slider::after { transform: translateX(16px); background: #102a34; }
 @media (prefers-reduced-motion: no-preference) {
   .sound-slider::after { transition: transform .16s ease; }
+}
+
+/* Stack the English wordmark below the Chinese name in the sidebar. */
+@media (min-width: 1061px) {
+  aside .brand-row { gap: 4px; }
+  aside .brand { padding-left: 3px; gap: 6px; }
+  aside .brand b { font-size: 20px; letter-spacing: -.7px; white-space: nowrap; }
+  aside .brand-row .language-switch { padding: 0 7px; font-size: 11px; }
+  html:lang(zh) aside .brand { display: grid; grid-template-columns: 33px auto; gap: 3px 7px; }
+  html:lang(zh) aside .brand img { grid-row: span 2; }
+  html:lang(zh) aside .brand b { font-size: 18px; letter-spacing: 1px; }
+  html:lang(zh) aside .brand small { display: inline; margin: 0; font-size: 9px; letter-spacing: .9px; }
+}
+@media (min-width: 1061px) and (max-width: 1150px) {
+  aside .brand-row .language-switch { width: 32px; font-size: 0; gap: 0; min-height: 32px; }
+}
+
+/* Stack the English wordmark below the Chinese name in the sidebar. */
+@media (min-width: 1061px) {
+  aside .brand-row { gap: 4px; }
+  aside .brand { padding-left: 3px; gap: 6px; }
+  aside .brand b { font-size: 20px; letter-spacing: -.7px; white-space: nowrap; }
+  aside .brand-row .language-switch { padding: 0 7px; font-size: 11px; }
+  html:lang(zh) aside .brand { display: grid; grid-template-columns: 33px auto; gap: 3px 7px; }
+  html:lang(zh) aside .brand img { grid-row: span 2; }
+  html:lang(zh) aside .brand b { font-size: 18px; letter-spacing: 1px; }
+  html:lang(zh) aside .brand small { display: inline; margin: 0; font-size: 9px; letter-spacing: .9px; }
+}
+@media (min-width: 1061px) and (max-width: 1150px) {
+  aside .brand-row .language-switch { width: 32px; font-size: 0; gap: 0; min-height: 32px; }
+}
+
+@media (min-width: 1061px) and (max-width: 1350px) {
+  html:lang(en) aside .brand img { width: 27px; height: 27px; }
+  html:lang(en) aside .brand b { font-size: 18px; }
+  aside .brand { padding-left: 0; }
 }

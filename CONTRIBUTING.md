@@ -1,4 +1,4 @@
-# Contributing to Isle
+# Contributing to NetIsle
 
 Changes to the library format, path selection or language strings usually affect both clients. Please describe the scenario and provide a small regression test using fictional names. The shared format is intentionally portable. Keep credentials, live hostnames, account IDs and exports out of fixtures.
 
@@ -9,7 +9,7 @@ Run from the repository root with Node.js 22+ and Python 3.9+. The cross-client 
 ```sh
 node --test Web/tests.test.cjs
 python3 Tools/check-languages.py
-python3 Tools/web-preview.py Build/Isle-Showcase.html system --showcase
+python3 Tools/web-preview.py Build/NetIsle-Showcase.html system --showcase
 ```
 
 Open the generated HTML locally. The `--showcase` option restricts the file to sample data. Without the flag the generated offline app can store a private inventory under browser storage. Distribute only the showcase build for public demos.
@@ -23,7 +23,7 @@ python3 Tools/check-demo.py
 
 ## iPhone
 
-Open `Isle.xcodeproj` with a configured Xcode and a compatible simulator. The minimum iOS version is 17. The checked-in project can be opened directly. After adding or removing source files, regenerate with XcodeGen from `project.yml` and review the diff. Keep signing choices local.
+Open `NetIsle.xcodeproj` with a configured Xcode and a compatible simulator. The minimum iOS version is 17. The checked-in project can be opened directly. After adding or removing source files, regenerate with XcodeGen from `project.yml` and review the diff. Keep signing choices local.
 
 ```sh
 Tools/build build

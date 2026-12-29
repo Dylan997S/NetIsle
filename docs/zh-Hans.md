@@ -1,12 +1,16 @@
-# 网屿 2.1.0 · Isle
+# 网屿 2.2.0 · NetIsle
 
-[English](../README.md) · [下载离线互动演示](https://github.com/Dylan997S/isle/releases/latest/download/Isle-Showcase.html) · [观看 32 秒中文演示](https://github.com/Dylan997S/isle/releases/latest/download/Isle-2.1-ZH.mp4) · [网页端说明](../Web/使用说明.md)
+[English](../README.md) · [下载离线互动演示](https://github.com/Dylan997S/NetIsle/releases/latest/download/NetIsle-Showcase.html) · [观看 32 秒中文演示](https://github.com/Dylan997S/NetIsle/releases/latest/download/NetIsle-2.2-ZH.mp4) · [网页端说明](../Web/使用说明.md)
 
-[![网屿原生 iPhone 应用和本机网页控制台](media/isle-zh.jpg)](https://github.com/Dylan997S/isle/releases/latest/download/Isle-2.1-ZH.mp4)
+[![网屿原生 iPhone 应用和本机网页控制台](media/netisle-zh.jpg)](https://github.com/Dylan997S/NetIsle/releases/latest/download/NetIsle-2.2-ZH.mp4)
 
-**两台 NAS 分在两地，内网 IP 都是 `192.0.2.4`。点下快捷入口，连到的是哪一台？**
+**三个地点，八台设备，十八个服务入口。**
 
-网屿把地点、路径和服务放在一起。选择「山屋」，山屋 NAS 使用本地地址，港湾 NAS 仍走 Tailscale。若目标不明确，网屿会暂停连接。下载 `Isle-Showcase.html` 后用电脑浏览器打开，能在八台虚构设备上试用这套流程。演示不读取个人清单，也不连接真实设备。
+在同一张地图上，找到工作室电脑的远程桌面、港湾服务器的 Proxmox、山屋路由器的管理页。网屿按地点整理电脑、服务器、路由器、NAS 和其他设备，显示每个入口的连接路径和上次检测结果。选择当前地点后，现场设备走局域网，其他地点继续走 Tailscale。
+
+下载 `NetIsle-Showcase.html`，用桌面浏览器打开即可体验。演示使用虚构清单，不读取个人数据，也不会连接真实设备。
+
+2.2 的英文名和 Xcode 方案改为 NetIsle，原有存储路径及偏好键保留。升级已安装的 iPhone 版本时请沿用原签名团队和应用标识。
 
 ## 中文与 English
 
@@ -20,11 +24,12 @@
 
 ## 功能
 
-iPhone 原生 App 和网页控制台共用一份可交换的设备清单格式。适合在家、工作室和山屋之间切换，管理 NAS、服务器、路由器和电脑。两端直接使用各自所在系统已经可用的网络。
+iPhone 原生 App 和网页控制台共用一份可交换的设备清单格式。适合在家、工作室和山屋之间切换，管理电脑、服务器、路由器、NAS 和其他设备。两端直接使用各自所在系统已经可用的网络。
 
 ## 先看效果
 
 - iPhone 在欢迎页选择「先体验演示网络」。网页端双击 [Web/打开网屿.command](../Web/打开网屿.command)，在欢迎页选择「体验演示网络」。可以随时退出演示。
+- 打开地图，在工作室查看 Pixel Tower 的远程桌面，在港湾查看 Atlas PVE、路由器和文件共享。切换到山屋后，Tide Mini 走本地，工作室的电脑继续走 Tailscale。
 - 点「山屋 NAS · SSH 超时」看故障详情。SSH 入口超时，DSM 和文件共享仍然可达。点「打开 DSM」可以核对地点、所选路径和端口。演示不会访问这些地址。
 - 在「Tailscale → 本地与外出地址对照」核对地址。选择「山屋」，只有山屋切到本地，之前经 Tailscale 的状态不会用到新路径上。再回到「外出」，原来的路径记录仍在。
 - 「地图」按地点显示设备，「动态」合并接连发生的失败并标记恢复。「任务」展示已配置的只读摘要。「设置」可选暮色、极光、晨雾或随时间切换。
@@ -55,7 +60,7 @@ iPhone 原生 App 和网页控制台共用一份可交换的设备清单格式�
 node Web/server.cjs
 ```
 
-- **iPhone 端**面向 iOS 17 及以上版本。用 Xcode 打开 [Isle.xcodeproj](../Isle.xcodeproj)，选择 Isle 和 iPhone 模拟器。若自行装机，请使用自己的签名团队和独立应用标识。公开工程与私人版本的应用目录相互独立，已有清单可通过私下导出、核对后迁移。
+- **iPhone 端**面向 iOS 17 及以上版本。用 Xcode 打开 [NetIsle.xcodeproj](../NetIsle.xcodeproj)，选择 NetIsle 和 iPhone 模拟器。若自行装机，请使用自己的签名团队和独立应用标识。公开工程与私人版本的应用目录相互独立，已有清单可通过私下导出、核对后迁移。
 - [构建与测试](../CONTRIBUTING.md) · [隐私与安全](../SECURITY.md) · [MIT 许可证](../LICENSE)
 
 感谢 [Ash Hart 的 Orbit 演示](https://x.com/ashxhart/status/2137112994353905997) 带来的灵感。网屿的代码、美术和声音均独立制作，与 Orbit 及 Tailscale 无隶属关系。
